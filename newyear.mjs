@@ -1,11 +1,17 @@
 import {config, predictions, choosePrediction, campaignUrl, isOfferActive} from './config.mjs';
-import {winter, drawCard} from './cards.mjs';
+import {drawCard} from './cards.mjs';
 const byId=id=>document.getElementById(id);
 const screens=['welcome','opening','result','gift'];
 const canvas=byId('card');
 const stage=document.querySelector('.stage');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let current, logo, audio, cardFile, promoTimer;
+const cardIllustration = new Image();
+const cardBackground = new Promise(resolve => {
+  cardIllustration.onload = () => resolve(cardIllustration);
+  cardIllustration.onerror = () => resolve(null);
+});
+cardIllustration.src = new URL('./postcard.jpg', import.meta.url).href;
 let busy=false;
 function read(key, fallback, storage='localStorage'){
   try{return JSON.parse(window[storage].getItem('zdravo:'+key))??fallback;}catch{return fallback;}
@@ -27,7 +33,7 @@ function show(screen, focus=true){
 function refreshOffer(){
   const available=isOfferActive();
   byId('gift-button').hidden=!available;
-  byId('gift-button').textContent='Получить подарок −'+config.discount+'%';
+  byId('gift-label').textContent='Получить подарок −'+config.discount+'%';
   byId('discount').textContent='−'+config.discount+'%';
   byId('promo').textContent=available?config.promo:'';
   byId('welcome-hint').textContent=available?'Внутри тебя ждёт предсказание и подарок от «Здравоешки».':'Внутри тебя ждёт новогоднее предсказание.';
@@ -71,8 +77,10 @@ const shareUrl=pageUrl?campaignUrl(pageUrl,'card','share'):'';
 const shareText='Моё вкусное будущее на 2027 год уже известно! ✨\n\nОткрой своё волшебное печенье и получи предсказание от «Здравоешки».\n\nСчастье с натуральным составом.';
 async function renderCard(){
   const prediction=predictions[current.index];
+  const template=current.template;
   await document.fonts?.ready;
-  drawCard(canvas,prediction,current.template,logo,pageUrl,config.brand);
+  const artwork = await cardBackground;
+  drawCard(canvas,prediction,template,logo,pageUrl,config.brand,artwork);
   canvas.setAttribute('aria-label',prediction);
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>{
     if(!blob){reject(Error('PNG unavailable'));return;}
@@ -102,6 +110,7 @@ function openCookie(){
   stage.classList.add('waiting');
   setTimeout(()=>{
     stage.classList.remove('waiting');stage.classList.add('split');
+    byId('opening').classList.add('split-screen');
     byId('opening-title').textContent='Хруст!';
     crunch();
     setTimeout(()=>{
@@ -110,6 +119,7 @@ function openCookie(){
       log('cookie_animation_complete');log('prediction_received');
       if(current.template===3)log('golden_prediction_received');
       stage.classList.remove('split');
+      byId('opening').classList.remove('split-screen');
       busy=false;displayResult();
     },reduced.matches?240:1380);
   },reduced.matches?110:950);
@@ -172,7 +182,7 @@ document.addEventListener('visibilitychange',()=>{
   document.body.classList.toggle('paused',document.hidden);
   if(!document.hidden)watchExpiry();
 });
-winter(byId('winter').getContext('2d'),0,0,1);
+
 syncSound();
 watchExpiry();
 log('app_open');

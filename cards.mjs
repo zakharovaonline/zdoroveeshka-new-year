@@ -69,7 +69,7 @@ function lines(ctx,text,width){
   }
   return [...result,line];
 }
-export function drawCard(canvas,prediction,template,logo,url,brand){
+export function drawCard(canvas,prediction,template,logo,url,brand,artwork){
   const ctx=canvas.getContext('2d');
   const [light,dark,ink]=palettes[template];
   const background=ctx.createRadialGradient(530,600,0,540,900,1200);
@@ -92,7 +92,17 @@ export function drawCard(canvas,prediction,template,logo,url,brand){
   const step=size*1.25;
   wrapped.forEach((line,i)=>ctx.fillText(line,540,747+(i-(wrapped.length-1)/2)*step));
   star(ctx,540,1126,24,template===0?'#966121':'#f4c77c');
-  winter(ctx,75,1165,1.29,template);
+  if(artwork){
+    ctx.save();
+    ctx.beginPath();ctx.rect(67,1070,946,525);ctx.clip();
+    if(template===1){ctx.translate(1080,0);ctx.scale(-1,1);}
+    const destination = template===2 ? [184,960,720,635] : [67,910,946,685];
+    ctx.drawImage(artwork,...destination);
+    ctx.restore();
+    if(template===3){
+      ctx.strokeStyle='#ffdd89';ctx.lineWidth=7;ctx.strokeRect(67,1069,946,525);
+    }
+  }else winter(ctx,75,1165,1.29,template);
   ctx.fillStyle=ink;ctx.font='39px Georgia';ctx.fillText('Счастье с натуральным составом',540,1692,890);
   if(url){ctx.font='28px system-ui';ctx.fillText(url.replace(/^https?:\/\//,''),540,1782,850);}
 }

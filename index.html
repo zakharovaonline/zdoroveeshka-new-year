@@ -11,21 +11,20 @@
 <section id="welcome" aria-labelledby="welcome-title">
 <h1 id="welcome-title" tabindex="-1">Счастье с натуральным составом</h1>
 <p class="year">2027</p><p class="lead">Открой своё вкусное будущее!</p>
-<canvas id="winter" width="720" height="340" aria-hidden="true"></canvas>
+<img id="winter" src="./welcome.jpg" width="768" height="768" alt="Овечка в бордовом шарфе у новогодней ёлки">
 <button id="start">Открыть волшебное печенье</button>
 <p class="hint" id="welcome-hint">Внутри тебя ждёт предсказание и подарок от «Здравоешки».</p>
 </section>
 <section id="opening" hidden aria-labelledby="opening-title">
 <h2 id="opening-title" tabindex="-1">Волшебное печенье готово открыться…</h2>
-<div class="stage" aria-hidden="true"><div class="paper"></div><div class="half left"></div><div class="half right"></div><div id="sparks"></div></div>
+<div class="stage" aria-hidden="true"><img class="cookie whole" src="./cookie.jpg" width="768" height="768" alt=""><img class="cookie broken" src="./crunch.jpg" width="768" height="768" alt=""><div id="sparks"></div></div>
 </section>
 <section id="result" hidden aria-labelledby="result-title">
 <h2 id="result-title" tabindex="-1">Моё предсказание на 2027 год</h2>
 <canvas id="card" width="1080" height="1920" role="img"></canvas>
 <p>Пусть обязательно сбудется!</p>
-<div class="actions"><button id="save">Сохранить открытку</button><button id="share" class="quiet">Поделиться с друзьями</button></div>
+<div class="actions"><button id="save"><span aria-hidden="true">↓</span>Сохранить открытку</button><button id="share"><span aria-hidden="true">↗</span>Поделиться с друзьями</button><button id="gift-button"><span aria-hidden="true">◇</span><b id="gift-label">Получить подарок −10%</b></button></div>
 <div id="fallback" hidden><button class="quiet" id="copy-link">Скопировать ссылку</button> <a class="quiet" id="whatsapp" rel="noopener noreferrer" target="_blank">Поделиться в WhatsApp</a><p class="hint">Для Instagram сохрани открытку, добавь её в историю и прикрепи ссылку на предсказание.</p></div>
-<button id="gift-button">Получить подарок −10%</button>
 <button id="again" class="quiet">Открыть ещё одно печенье</button>
 </section>
 <section id="gift" hidden aria-labelledby="gift-title">

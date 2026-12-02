@@ -48,3 +48,23 @@ section{border-color:transparent;background:radial-gradient(ellipse at 50% 65%,#
 #opening h2{font-style:italic;color:#f3d99b}
 #again{border-radius:3rem}
 @media(max-width:26rem){main{padding-inline:max(.65rem,env(safe-area-inset-left))}header{justify-content:flex-start;padding-inline:.5rem 6rem}section{padding-inline:.15rem}}
+
+body{background:radial-gradient(ellipse at 50% 49%,#6e1221,#3d090e 55%,#260506 100%)}
+main{width:min(100%,36rem)}
+#winter{display:block;width:min(100%,29rem);height:auto;margin:-.25rem auto -.6rem;mask-image:radial-gradient(ellipse 66% 64% at 50% 50%,#000 46%,transparent 84%)}
+#welcome h1{max-width:12ch;margin-inline:auto;font-weight:400}
+#welcome .year{margin-top:.7rem}
+#welcome .year::before{content:'✦';display:block;font:1rem/1 Georgia,serif;margin:.15rem auto}
+.stage{width:min(100%,29rem);height:auto;aspect-ratio:1;margin:auto;overflow:visible}
+.cookie{position:absolute;inset:0;width:100%;height:auto;mask-image:radial-gradient(ellipse 66% 64%,#000 49%,transparent 80%)}
+.cookie.broken,.split .cookie.whole{opacity:0}
+.split .cookie.broken{opacity:1;animation:flash-in .32s ease-out both}
+@keyframes flash-in{from{opacity:.35;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+#opening h2{max-width:14ch;margin:0 auto}
+#opening.split-screen h2{order:2;margin:0 auto}
+#card{width:min(100%,20rem);border-radius:1rem;box-shadow:0 .7rem 2rem #23060980}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;max-width:24rem;margin:.75rem auto}
+.actions button{display:grid;justify-items:center;align-content:start;gap:.45rem;background:none;color:#fff4e2;padding:.25rem .1rem;font-weight:500;cursor:pointer}
+.actions button span{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:linear-gradient(140deg,#ffe6ba,#d6a965);color:#360a13;font:1.55rem/1 Georgia,serif}
+#again{width:min(100%,22rem)}
+@media(max-width:26rem){header{justify-content:center;padding-inline:0}header strong{margin-right:5.7rem}#welcome h1{font-size:clamp(2rem,8vw,3rem)}}
