@@ -1,166 +1,41 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#181123">
-<title>Здоровеешка — новогоднее печенье</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:#fff4e8;background:#181123;font:1rem/1.5 system-ui,sans-serif}
-main{width:min(100% - 2rem,60rem);margin:auto;padding:2rem 0 3rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.75rem;color:#ffe1b3}
-button{font:inherit;cursor:pointer;border:0;border-radius:1rem;padding:.75rem 1.15rem;font-weight:650}
-button:focus-visible,select:focus-visible{outline:3px solid #ffd78b;outline-offset:4px}
-#sound{background:#332542;color:#fff4e8}
-.hero{text-align:center;border-radius:2rem;padding:clamp(1.5rem,5vw,4rem) 1rem;background:radial-gradient(ellipse at 50% 32%,#622c49,#2c1a39 66%,#241831);border:1px solid #61405d}
-h1,h2,p{margin:0 0 .75rem}
-h1{font:700 clamp(2.4rem,8vw,5rem)/1 Georgia,serif;letter-spacing:-.04em}
-h2{font:700 1.65rem/1.2 Georgia,serif}
-.cookie{display:block;font-size:clamp(6rem,20vw,10rem);line-height:1.2;margin:.75rem auto;text-shadow:0 .2em .45em #1a0d21;user-select:none}
-.crack{animation:crack .35s ease}
-@keyframes crack{35%{transform:rotate(-13deg) scale(1.1)}70%{transform:rotate(11deg) scale(.96)}}
-#open,#download{background:#ffcf88;color:#332038}
-#fortune{margin:1rem auto 0;max-width:29rem;min-height:3em;font-size:1.12rem}
-.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
-article{border:1px solid #61405d;border-radius:1.5rem;background:#2c203a;padding:1.25rem}
-.discount{font:700 3.25rem/1 Georgia,serif;color:#ffcf88}
-select{display:block;width:100%;margin:.35rem 0 .9rem;padding:.65rem .75rem;border-radius:.65rem;border:1px solid #916b87;background:#241831;color:#fff4e8;font:inherit}
-canvas{display:block;width:100%;height:auto;border-radius:.75rem;margin-bottom:1rem}
-[hidden]{display:none}
-@media(max-width:40rem){.panels{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.crack{animation:none}}
-</style>
-</head>
-<body><main>
-<header><strong>Здоровеешка</strong><button id="sound" type="button" aria-pressed="true">Звук включён</button></header>
-<section class="hero" aria-labelledby="title">
-<h1 id="title">Печенье<br>с предсказанием</h1>
-<span class="cookie" id="cookie" aria-hidden="true">🥠</span>
-<button id="open" type="button">Раскрыть печенье</button>
-<p id="fortune" role="status">Какое пожелание достанется вам?</p>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#35090f"><title>Счастье с натуральным составом — Здравоешка 2027</title>
+<meta name="description" content="Открой волшебное печенье и получи новогоднее предсказание от «Здравоешки».">
+<meta property="og:title" content="Счастье с натуральным составом — Здравоешка 2027">
+<meta property="og:description" content="Открой волшебное печенье и получи новогоднее предсказание от «Здравоешки».">
+<link rel="stylesheet" href="./newyear.css"><script type="module" src="./newyear.mjs"></script>
+</head><body><main>
+<header><strong id="brand">Здравоешка</strong><button class="quiet" id="sound" aria-pressed="true">Звук включён</button></header>
+<section id="welcome" aria-labelledby="welcome-title">
+<h1 id="welcome-title" tabindex="-1">Счастье с натуральным составом</h1>
+<p class="year">2027</p><p class="lead">Открой своё вкусное будущее!</p>
+<canvas id="winter" width="720" height="340" aria-hidden="true"></canvas>
+<button id="start">Открыть волшебное печенье</button>
+<p class="hint" id="welcome-hint">Внутри тебя ждёт предсказание и подарок от «Здравоешки».</p>
 </section>
-<div class="panels">
-<article id="offer" hidden>
-<h2>Новогодняя скидка</h2>
-<p class="discount">10%</p>
-<p>Условия получения скидки появятся после подключения акции.</p>
-</article>
-<article>
-<h2>Новогодняя открытка</h2>
-<label for="card">Выберите пожелание</label>
-<select id="card">
-<option>Тёплый Новый год</option>
-<option>Снежное настроение</option>
-<option>Праздничные огни</option>
-</select>
-<canvas id="preview" width="900" height="600" role="img" aria-label="Предпросмотр новогодней открытки"></canvas>
-<button id="download" type="button">Скачать открытку</button>
-</article>
-</div>
-</main>
-<script>
-const fortunes = [
-  'В новом году найдётся время для того, что вы давно откладывали.',
-  'Случайная встреча подарит вам повод улыбнуться.',
-  'Один маленький шаг приблизит вас к большой мечте.',
-  'Впереди уютный вечер с человеком, по которому вы скучали.',
-  'Ваша хорошая идея найдёт тех, кто захочет её поддержать.'
-];
-const cards = [
-  { colors: ['#50213e', '#9c4c58'], text: ['С Новым годом!', 'Пусть дома будет тепло'] },
-  { colors: ['#183657', '#376887'], text: ['С Новым годом!', 'Пусть зима будет сказочной'] },
-  { colors: ['#203d36', '#3b6754'], text: ['С Новым годом!', 'Пусть каждый день сияет'] }
-];
-const byId = id => document.getElementById(id);
-let soundEnabled = true;
-let audioContext;
-let lastFortune = -1;
-
-async function playCrunch() {
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!soundEnabled || !Audio) return;
-  try {
-    audioContext ??= new Audio();
-    await audioContext.resume();
-    if (!soundEnabled) return;
-    const duration = .19;
-    const length = Math.floor(audioContext.sampleRate * duration);
-    const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
-    const samples = buffer.getChannelData(0);
-    for (let i = 0; i < length; i++) {
-      const elapsed = i / audioContext.sampleRate;
-      const snap = Math.exp(-elapsed * 49);
-      const crumble = Math.exp(-Math.abs(elapsed - .065) * 100) * .32;
-      samples[i] = (Math.random() * 2 - 1) * (snap + crumble) * .48;
-    }
-    const source = audioContext.createBufferSource();
-    const filter = audioContext.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 2300;
-    source.buffer = buffer;
-    source.connect(filter).connect(audioContext.destination);
-    source.start();
-  } catch {
-    // The prediction and card remain available when audio is unavailable.
-  }
-}
-
-byId('sound').addEventListener('click', event => {
-  soundEnabled = !soundEnabled;
-  event.currentTarget.setAttribute('aria-pressed', String(soundEnabled));
-  event.currentTarget.textContent = soundEnabled ? 'Звук включён' : 'Звук выключен';
-});
-
-byId('open').addEventListener('click', event => {
-  void playCrunch();
-  const choices = fortunes.map((_, index) => index).filter(index => index !== lastFortune);
-  lastFortune = choices[Math.floor(Math.random() * choices.length)];
-  byId('fortune').textContent = fortunes[lastFortune];
-  byId('offer').hidden = false;
-  event.currentTarget.textContent = 'Раскрыть ещё одно печенье';
-  const cookie = byId('cookie');
-  cookie.classList.remove('crack');
-  void cookie.offsetWidth;
-  cookie.classList.add('crack');
-});
-
-function drawCard() {
-  const canvas = byId('preview');
-  const card = cards[byId('card').selectedIndex];
-  const context = canvas.getContext('2d');
-  const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
-  gradient.addColorStop(0, card.colors[0]);
-  gradient.addColorStop(1, card.colors[1]);
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = '#ffdb99';
-  context.lineWidth = 3;
-  context.strokeRect(36, 36, 828, 528);
-  context.fillStyle = '#ffdb99';
-  for (let i = 0; i < 38; i++) {
-    const x = 58 + (i * 193) % 784;
-    const y = 60 + (i * 97) % 478;
-    if (y > 180 && y < 390) continue;
-    context.beginPath();
-    context.arc(x, y, 2 + i % 4, 0, Math.PI * 2);
-    context.fill();
-  }
-  context.textAlign = 'center';
-  context.font = 'bold 76px Georgia';
-  context.fillText(card.text[0], 450, 286, 760);
-  context.font = '34px sans-serif';
-  context.fillText(card.text[1], 450, 356, 760);
-  canvas.setAttribute('aria-label', card.text.join(' '));
-}
-
-byId('card').addEventListener('change', drawCard);
-byId('download').addEventListener('click', () => {
-  const link = document.createElement('a');
-  link.href = byId('preview').toDataURL('image/png');
-  link.download = 'zdoroveeshka-' + (byId('card').selectedIndex + 1) + '.png';
-  link.click();
-});
-drawCard();
-</script>
-</body></html>
+<section id="opening" hidden aria-labelledby="opening-title">
+<h2 id="opening-title" tabindex="-1">Волшебное печенье готово открыться…</h2>
+<div class="stage" aria-hidden="true"><div class="paper"></div><div class="half left"></div><div class="half right"></div><div id="sparks"></div></div>
+</section>
+<section id="result" hidden aria-labelledby="result-title">
+<h2 id="result-title" tabindex="-1">Моё предсказание на 2027 год</h2>
+<canvas id="card" width="1080" height="1920" role="img"></canvas>
+<p>Пусть обязательно сбудется!</p>
+<div class="actions"><button id="save">Сохранить открытку</button><button id="share" class="quiet">Поделиться с друзьями</button></div>
+<div id="fallback" hidden><button class="quiet" id="copy-link">Скопировать ссылку</button> <a class="quiet" id="whatsapp" rel="noopener noreferrer" target="_blank">Поделиться в WhatsApp</a><p class="hint">Для Instagram сохрани открытку, добавь её в историю и прикрепи ссылку на предсказание.</p></div>
+<button id="gift-button">Получить подарок −10%</button>
+<button id="again" class="quiet">Открыть ещё одно печенье</button>
+</section>
+<section id="gift" hidden aria-labelledby="gift-title">
+<h2 id="gift-title" tabindex="-1">А вот и твой новогодний подарок!</h2>
+<div class="gift-icon" aria-hidden="true">✦</div>
+<p class="year" id="discount">−10%</p><p>На покупки в «Здравоешке».</p>
+<p><code id="promo"></code></p><button id="copy-promo" class="quiet">Скопировать промокод</button>
+<p class="hint" id="terms"></p>
+<a id="shop" class="gold">За покупками со скидкой</a>
+<button id="back" class="quiet">Вернуться к открытке</button>
+</section>
+<p id="status" role="status"></p>
+</main></body></html>
